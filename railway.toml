@@ -1,0 +1,24 @@
+# Railway Deployment Configuration
+
+# This file tells Railway how to deploy your MERN stack application
+# Railway will automatically detect this and deploy both frontend and backend
+
+# Frontend (React) - will be served from backend
+[build]
+builder = "NIXPACKS"
+
+[build.env]
+NODE_ENV = "production"
+
+# Backend (Node.js/Express)
+[services.backend]
+buildCommand = "npm install"
+startCommand = "npm start"
+healthcheckPath = "/api/health"
+
+[services.backend.env]
+NODE_ENV = "production"
+PORT = "8080"
+
+# Database will be configured via environment variables
+# MongoDB Atlas connection string will be set in Railway dashboard

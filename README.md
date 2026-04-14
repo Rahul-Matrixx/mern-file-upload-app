@@ -1,23 +1,198 @@
-# Fullstack Web Application with AWS Infrastructure
+# FileVault - MERN Stack File Upload & Management System
 
-This project is a very simple fullstack web application that allows users to upload files, save input data, and process files using AWS services. The application is built using React for the frontend, and the backend infrastructure is provisioned and managed using the AWS Cloud Development Kit (CDK) with TypeScript.
+A complete production-ready full-stack application for secure cloud-based file uploads and management using MongoDB, Express, React, Node.js (MERN stack), integrated with Cloudinary for cloud storage.
 
-When a user interacts with the frontend by uploading a file and submitting the form, the following sequence of events occurs:
+## 🚀 Quick Start
 
-1. The user selects a file and enters input text in the React form (`UploadForm.js`).
+### Automatic Setup (Windows)
+```bash
+setup.bat
+```
 
-2. Upon form submission, the `handleSubmit` function is triggered, which performs the following actions:
+### Automatic Setup (Mac/Linux)
+```bash
+bash setup.sh
+```
 
-   - It sends a PUT request to the API Gateway endpoint (`/file`) using Axios, passing the file name and file content in the request body.
-   - The API Gateway route is configured to trigger the `uploadFileToS3Lambda` function.
+### Manual Setup
 
-3. The `uploadFileToS3Lambda` function is invoked, which performs the following tasks:
+**Backend:**
+```bash
+cd backend
+cp .env.example .env          # Edit with your credentials
+npm install
+npm run dev                   # Starts on http://localhost:5000
+```
 
-   - It receives the file name and file content from the API Gateway request.
-   - It uploads the file to the designated S3 bucket using the AWS SDK.
-   - Upon successful upload, it returns the S3 file URL as a response.
+**Frontend:**
+```bash
+cd fullstack-project
+cp .env.example .env
+npm install
+npm start                     # Starts on http://localhost:3000
+```
 
-4. The frontend receives the S3 file URL from the `uploadFileToS3Lambda` function response.
+## ✨ Key Features
+
+- 🔐 **Secure Authentication**: JWT-based user authentication
+- ☁️ **Cloud Storage**: Upload files to Cloudinary
+- 📁 **File Management**: Upload, download, delete, preview files
+- 🎨 **Modern UI**: Clean, responsive design with Tailwind CSS
+- 📊 **Dashboard**: Manage all your files in one place
+- 🔍 **Search & Filter**: Filter files by type
+- ⭐ **Favorites**: Mark important files as favorites
+- 🎬 **Preview**: Preview images and videos
+- 📱 **Responsive**: Works on desktop, tablet, mobile
+
+## 📚 Documentation
+
+- **[SETUP_GUIDE.md](SETUP_GUIDE.md)** - Detailed setup and configuration
+- **[API_DOCS.md](API_DOCS.md)** - API endpoints and examples
+- **Code Comments** - All code includes detailed explanations
+
+## 🛠️ Tech Stack
+
+**Backend**: Node.js, Express, MongoDB, Mongoose, JWT, Cloudinary
+**Frontend**: React, React Router, Axios, Tailwind CSS
+
+## 📋 Project Structure
+
+```
+CLOUD_PROJECT/
+├── backend/                  # Node.js/Express backend
+│   ├── config/              # Configuration files
+│   ├── controllers/         # Business logic
+│   ├── middleware/          # Auth & error handling
+│   ├── models/              # Database schemas
+│   ├── routes/              # API endpoints
+│   └── server.js            # Express server
+│
+├── fullstack-project/        # React frontend
+│   ├── public/              # Static files
+│   ├── src/
+│   │   ├── components/      # React components
+│   │   ├── context/         # State management
+│   │   ├── pages/           # Page components
+│   │   ├── services/        # API client
+│   │   └── App.js           # Main app
+│   └── package.json
+│
+├── SETUP_GUIDE.md           # Detailed setup guide
+├── setup.bat                # Windows setup script
+└── setup.sh                 # Unix setup script
+```
+
+## 🔐 Environment Variables
+
+**Backend** (.env):
+```
+MONGODB_URI=mongodb://localhost:27017/file-upload
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+JWT_SECRET=your_jwt_secret
+PORT=5000
+```
+
+**Frontend** (.env):
+```
+REACT_APP_API_URL=http://localhost:5000/api
+```
+
+## 📝 Usage
+
+1. **Register** - Create a new account
+2. **Login** - Sign in with email/password
+3. **Upload** - Drag & drop or browse files
+4. **Manage** - View, download, delete files
+5. **Preview** - Click to preview images/videos
+6. **Filter** - Sort by file type
+
+## 🧪 API Endpoints
+
+### Auth
+- `POST /api/auth/register` - Register user
+- `POST /api/auth/login` - Login user
+- `GET /api/auth/me` - Get current user
+
+### Files
+- `POST /api/files/upload` - Upload file
+- `GET /api/files` - Get all files
+- `GET /api/files/:id` - Get file details
+- `DELETE /api/files/:id` - Delete file
+- `PATCH /api/files/:id/favorite` - Toggle favorite
+
+## 🐛 Troubleshooting
+
+**MongoDB Connection Error**
+- Ensure MongoDB is running
+- Check MONGODB_URI in .env
+
+**Cloudinary Upload Fails**
+- Verify API credentials
+- Check file size limits
+
+**CORS Error**
+- Ensure frontend URL matches CORS config
+- Check Authorization header format
+
+**Port Already in Use**
+- Change PORT in backend .env
+- Update REACT_APP_API_URL if needed
+
+## 📈 Deployment
+
+### Backend (Heroku/Railway/Render)
+1. Add environment variables
+2. Set `npm start` as start command
+3. Deploy
+
+### Frontend (Vercel/Netlify)
+1. Build: `npm run build`
+2. Deploy build folder
+3. Set `REACT_APP_API_URL` to production backend URL
+
+## 🔒 Security Features
+
+✅ JWT authentication
+✅ Password hashing (bcryptjs)
+✅ Protected routes
+✅ CORS configuration
+✅ Environment variables for secrets
+✅ Secure file uploads
+✅ Input validation
+✅ Error handling
+
+## 📚 Learning Resources
+
+- [MERN Stack Tutorial](https://www.mongodb.com/languages/mern-stack)
+- [Express.js Guide](https://expressjs.com/)
+- [React Docs](https://react.dev/)
+- [Cloudinary Upload API](https://cloudinary.com/documentation/upload_api)
+
+## 📄 License
+
+MIT License - Free for personal and commercial use
+
+## 🤝 Contributing
+
+Feel free to fork and modify for your needs!
+
+## ✉️ Support
+
+For questions or issues:
+1. Check SETUP_GUIDE.md
+2. Review code comments
+3. Check browser console for errors
+4. Verify environment variables
+
+---
+
+**Version**: 1.0.0  
+**Status**: Production Ready  
+**Last Updated**: 2024
+
+Built with ❤️ for the MERN community
 
 5. The frontend then sends a POST request to the API Gateway endpoint (`/file`) using Axios, passing the input text and the S3 file URL in the request body.
 

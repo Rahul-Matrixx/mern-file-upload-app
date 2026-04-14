@@ -2,15 +2,13 @@ import React, { useState } from 'react';
 import axios from 'axios';
 
 const apiClient = axios.create({
-  baseURL: '',
+  baseURL: 'http://localhost:5001',
 });
 
 function UploadForm() {
-  // States for text input and file input
   const [inputText, setInputText] = useState('');
   const [inputFile, setInputFile] = useState(null);
 
-  // Event handlers for text input and file input
   const handleTextInput = (event) => {
     setInputText(event.target.value);
   };
@@ -19,29 +17,29 @@ function UploadForm() {
     setInputFile(event.target.files[0]);
   };
 
-  // Event handler for form submission
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    if (!inputFile) {
+      alert('Please select a file first.');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('file', inputFile);
+    formData.append('title', inputText);
+    formData.append('description', inputText);
+
     try {
-      // Upload the file to S3
-      const uploadResponse = await apiClient.put('file', {
-        fileName: inputFile.name,
-        fileContent: inputFile,
-      });
+      const response = await apiClient.post('/upload', formData);
 
-      const fileUrl = uploadResponse.data.url;
-
-      // Save the input text and file path to DynamoDB
-      await apiClient.post('file', {
-        input_text: inputText,
-        input_file_path: fileUrl,
-      });
-
-      alert('File uploaded and data saved successfully.');
+      alert('Upload successful: ' + response.data.fileUrl);
+      setInputText('');
+      setInputFile(null);
     } catch (error) {
-      console.error('Error uploading file or saving data:', error);
-      alert('An error occurred. Please try again.');
+      console.error('Upload error:', error.response || error.message || error);
+      const message = error.response?.data?.message || error.message || 'An error occurred. Please try again.';
+      alert(message);
     }
   };
 
